@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin – Lanka Shoe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body data-page="admin">
+    <div id="layout-header"></div>
+
+    <main>
+        <div class="flex flex-col md:flex-row">
+            <div class="admin-sidebar w-full md:w-64">
+                <div class="p-4 border-b border-gray-700"><div class="font-bold text-lg">⚙️ Admin</div><div class="text-xs text-gray-400">Full Control Panel</div></div>
+                <nav class="p-2">
+                    <div class="menu-item active" data-admin-tab="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</div>
+                    <div class="menu-item" data-admin-tab="analytics"><i class="fas fa-chart-line"></i> Analytics</div>
+                    <div class="menu-item" data-admin-tab="settings"><i class="fas fa-cog"></i> Site Settings</div>
+                    <div class="menu-item" data-admin-tab="products"><i class="fas fa-box"></i> Products</div>
+                    <div class="menu-item" data-admin-tab="orders"><i class="fas fa-clipboard-list"></i> All Orders</div>
+                    <div class="menu-item" data-admin-tab="users"><i class="fas fa-users"></i> Users</div>
+                    <div class="menu-item" data-admin-tab="inventory"><i class="fas fa-warehouse"></i> Inventory</div>
+                    <div class="menu-item" data-admin-tab="activity"><i class="fas fa-history"></i> Activity Log</div>
+                    <div class="menu-item" data-admin-tab="bulk"><i class="fas fa-file-import"></i> Bulk Import/Export</div>
+                    <div class="menu-item" data-admin-tab="coupons"><i class="fas fa-ticket-alt"></i> Coupons</div>
+                </nav>
+            </div>
+            <div class="flex-1 p-6 bg-gray-50 dark:bg-gray-900 min-h-screen">
+
+                <div class="admin-tab-content active" data-admin-content="dashboard">
+                    <h1 class="text-2xl font-bold mb-6">Dashboard</h1>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-white p-6 rounded-xl shadow-sm"><div class="text-2xl font-bold text-navy" id="adminTotalOrders">0</div><div class="text-gray-500">Total Orders</div></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm"><div class="text-2xl font-bold text-navy" id="adminTotalProducts">0</div><div class="text-gray-500">Products</div></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm"><div class="text-2xl font-bold text-navy" id="adminTotalUsers">0</div><div class="text-gray-500">Customers</div></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm"><div class="text-2xl font-bold text-navy" id="adminTotalRevenue">LKR 0</div><div class="text-gray-500">Revenue</div></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="font-bold mb-4">Recent Orders</h3>
+                        <div id="adminRecentOrders"></div>
+                    </div>
+                </div>
+
+                <div class="admin-tab-content" data-admin-content="analytics">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <h1 class="text-2xl font-bold">Analytics</h1>
+                        <div class="flex items-center gap-2 text-sm">
+                            <span class="text-gray-500">Range:</span>
+                            <select id="analyticsRange" class="border rounded-lg px-3 py-1.5 text-sm" onchange="renderAnalytics()">
+                                <option value="7">Last 7 days</option>
+                                <option value="14" selected>Last 14 days</option>
+                                <option value="30">Last 30 days</option>
+                                <option value="all">All time</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-white p-6 rounded-xl shadow-sm"><div class="text-2xl font-bold text-navy" id="anStatRevenue">LKR 0</div><div class="text-gray-500">Revenue (range)</div></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm"><div class="text-2xl font-bold text-navy" id="anStatOrders">0</div><div class="text-gray-500">Orders (range)</div></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm"><div class="text-2xl font-bold text-navy" id="anStatAOV">LKR 0</div><div class="text-gray-500">Avg. Order Value</div></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm"><div class="text-2xl font-bold text-navy" id="anStatFulfilled">0%</div><div class="text-gray-500">Delivered Rate</div></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm lg:col-span-2">
+                            <h3 class="font-bold mb-4">Revenue Trend</h3>
+                            <div style="position:relative; height:280px;"><canvas id="chartRevenue"></canvas></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <h3 class="font-bold mb-4">Orders by Status</h3>
+                            <div style="position:relative; height:280px;"><canvas id="chartStatus"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <h3 class="font-bold mb-4">Top Products by Revenue</h3>
+                            <div style="position:relative; height:280px;"><canvas id="chartTopProducts"></canvas></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <h3 class="font-bold mb-4">Payment Method Split</h3>
+                            <div style="position:relative; height:280px;"><canvas id="chartPayment"></canvas></div>
+                        </div>
+                    </div>
+                    <p id="analyticsEmptyNote" class="text-sm text-gray-500 mt-4 hidden">No orders in this range yet — charts will fill in as orders come through.</p>
+                </div>
+
+                <div class="admin-tab-content" data-admin-content="settings">
+                    <h1 class="text-2xl font-bold mb-6">Site Settings</h1>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="setting-group">
+                            <h3 class="font-bold text-lg mb-4 text-gold">Hero Section</h3>
+                            <label>Hero Title</label><input type="text" id="settingHeroTitle" />
+                            <label class="mt-3">Hero Subtitle</label><textarea id="settingHeroSubtitle" rows="2"></textarea>
+                            <label class="mt-3">CTA Button Text</label><input type="text" id="settingCtaText" />
+                        </div>
+                        <div class="setting-group">
+                            <h3 class="font-bold text-lg mb-4 text-gold">Contact Info</h3>
+                            <label>Phone</label><input type="text" id="settingPhone" />
+                            <label class="mt-3">Email</label><input type="text" id="settingEmail" />
+                            <label class="mt-3">Address</label><input type="text" id="settingAddress" />
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4">Note: these currently save locally in your browser. Ask me to wire them into a real `settings` table when you're ready to make them site-wide.</p>
+                    <button class="mt-4 bg-gold text-white px-6 py-2 rounded-full font-semibold hover:bg-gold-dark" onclick="saveSettings()">Save Settings</button>
+                </div>
+
+                <div class="admin-tab-content" data-admin-content="products">
+                    <h1 class="text-2xl font-bold mb-6">Manage Products</h1>
+                    <button onclick="toggleProductForm()" class="mb-4 bg-gold text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-gold-dark"><i class="fas fa-plus"></i> Add New Product</button>
+                    <div id="productFormContainer" class="bg-white p-6 rounded-xl shadow-sm mb-6 hidden">
+                        <h3 class="font-bold text-lg mb-4" id="productFormTitle">Add New Product</h3>
+                        <input type="hidden" id="editProductId" value="" />
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="block text-sm font-medium">Product Name</label><input type="text" id="pName" class="w-full border rounded px-3 py-2" placeholder="e.g. Men's Leather Loafers" /></div>
+                            <div><label class="block text-sm font-medium">Category</label>
+                                <select id="pCategory" class="w-full border rounded px-3 py-2">
+                                    <option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option><option value="sports">Sports</option><option value="formal">Formal</option>
+                                </select>
+                            </div>
+                            <div><label class="block text-sm font-medium">Price (LKR)</label><input type="number" id="pPrice" class="w-full border rounded px-3 py-2" placeholder="2500" /></div>
+                            <div><label class="block text-sm font-medium">Stock</label><input type="number" id="pStock" class="w-full border rounded px-3 py-2" placeholder="45" /></div>
+                            <div><label class="block text-sm font-medium">Brand</label><input type="text" id="pBrand" class="w-full border rounded px-3 py-2" placeholder="Lanka" /></div>
+                            <div><label class="block text-sm font-medium">Material</label><input type="text" id="pMaterial" class="w-full border rounded px-3 py-2" placeholder="Leather" /></div>
+                            <div><label class="block text-sm font-medium">Color</label><input type="text" id="pColor" class="w-full border rounded px-3 py-2" placeholder="Brown" /></div>
+                            <div><label class="block text-sm font-medium">Size</label><input type="text" id="pSize" class="w-full border rounded px-3 py-2" placeholder="9" /></div>
+                            <div><label class="block text-sm font-medium">Badge</label>
+                                <select id="pBadge" class="w-full border rounded px-3 py-2">
+                                    <option value="">None</option><option value="new">New</option><option value="sale">Sale</option><option value="bestseller">Bestseller</option><option value="limited">Limited</option>
+                                </select>
+                            </div>
+                            <div><label class="block text-sm font-medium">Image URL</label><input type="text" id="pImage" class="w-full border rounded px-3 py-2" placeholder="https://images.unsplash.com/..." /></div>
+                            <div class="col-span-2"><label class="block text-sm font-medium">Description</label><textarea id="pDescription" rows="2" class="w-full border rounded px-3 py-2" placeholder="Product description..."></textarea></div>
+                        </div>
+                        <button onclick="saveProduct()" class="mt-4 bg-gold text-white px-6 py-2 rounded-full font-semibold hover:bg-gold-dark">Save Product</button>
+                        <button onclick="cancelProductForm()" class="mt-4 ml-2 bg-gray-300 text-gray-700 px-6 py-2 rounded-full font-semibold">Cancel</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm overflow-x-auto">
+                        <table class="w-full">
+                            <thead><tr class="border-b"><th class="text-left py-2">Image</th><th class="text-left py-2">Name</th><th class="text-left py-2">Price</th><th class="text-left py-2">Stock</th><th class="text-left py-2">Actions</th></tr></thead>
+                            <tbody id="adminProductTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-tab-content" data-admin-content="orders">
+                    <h1 class="text-2xl font-bold mb-6">All Orders</h1>
+                    <p class="text-gray-500 mb-4">View and update every customer order. Changing status here is what customers see on their Orders page.</p>
+                    <div id="orderAdminContainer"></div>
+                </div>
+
+                <div class="admin-tab-content" data-admin-content="users">
+                    <h1 class="text-2xl font-bold mb-6">Users</h1>
+                    <div class="bg-white p-6 rounded-xl shadow-sm overflow-x-auto">
+                        <table class="w-full">
+                            <thead><tr class="border-b"><th class="text-left py-2">Email</th><th class="text-left py-2">Role</th><th class="text-left py-2">Orders</th><th class="text-left py-2">Loyalty Points</th></tr></thead>
+                            <tbody id="adminUserTableBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-3">To promote a customer to admin, set their `role` to `admin` in the Supabase Table Editor → users table.</p>
+                </div>
+
+                <div class="admin-tab-content" data-admin-content="inventory">
+                    <h1 class="text-2xl font-bold mb-6"><i class="fas fa-warehouse"></i> Inventory Report</h1>
+                    <div class="bg-white p-6 rounded-xl shadow-sm overflow-x-auto">
+                        <table class="w-full">
+                            <thead><tr class="border-b"><th class="text-left py-2">Product</th><th class="text-left py-2">Stock</th><th class="text-left py-2">Status</th></tr></thead>
+                            <tbody id="inventoryTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-tab-content" data-admin-content="activity">
+                    <h1 class="text-2xl font-bold mb-6"><i class="fas fa-history"></i> Activity Log</h1>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div id="activityLogContainer" class="max-h-96 overflow-y-auto space-y-2 text-sm"></div>
+                        <button onclick="clearActivityLog()" class="mt-4 bg-red-500 text-white px-4 py-2 rounded-full text-sm hover:bg-red-600">Clear Log</button>
+                    </div>
+                </div>
+
+                <div class="admin-tab-content" data-admin-content="bulk">
+                    <h1 class="text-2xl font-bold mb-6"><i class="fas fa-file-import"></i> Bulk Import/Export</h1>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="font-bold mb-2">Export Products</h3>
+                        <button onclick="exportProducts()" class="bg-gold text-white px-4 py-2 rounded-full">Download JSON</button>
+                        <hr class="my-4" />
+                        <h3 class="font-bold mb-2">Import Products (JSON)</h3>
+                        <p class="text-sm text-gray-500 mb-2">Upload a JSON array of products with the same fields as the product form (id is optional — omit it to always insert new).</p>
+                        <input type="file" id="importFile" accept=".json" class="border p-2 rounded" />
+                        <button onclick="importProducts()" class="bg-gold text-white px-4 py-2 rounded-full ml-2">Upload</button>
+                    </div>
+                </div>
+
+                <div class="admin-tab-content" data-admin-content="coupons">
+                    <h1 class="text-2xl font-bold mb-6"><i class="fas fa-ticket-alt"></i> Coupons</h1>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="block text-sm">Coupon Code</label><input type="text" id="couponCode" class="w-full border rounded px-3 py-2" placeholder="SAVE20" /></div>
+                            <div><label class="block text-sm">Discount %</label><input type="number" id="couponDiscount" class="w-full border rounded px-3 py-2" placeholder="20" /></div>
+                            <div><label class="block text-sm">Min Order (LKR)</label><input type="number" id="couponMinOrder" class="w-full border rounded px-3 py-2" placeholder="1000" /></div>
+                            <div><label class="block text-sm">Expiry (YYYY-MM-DD)</label><input type="date" id="couponExpiry" class="w-full border rounded px-3 py-2" /></div>
+                            <div><label class="block text-sm">Usage Limit</label><input type="number" id="couponLimit" class="w-full border rounded px-3 py-2" placeholder="50" /></div>
+                        </div>
+                        <button onclick="addCoupon()" class="mt-4 bg-gold text-white px-4 py-2 rounded-full">Add Coupon</button>
+                        <div id="couponList" class="mt-4"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div id="layout-footer"></div>
+    <div id="layout-overlays"></div>
+
+    <script src="js/supabase-client.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

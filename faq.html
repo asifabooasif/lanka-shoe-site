@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ – Lanka Shoe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>details summary { cursor: pointer; } details[open] summary { color: var(--gold, #c9a961); }</style>
+</head>
+<body data-page="faq">
+    <div id="layout-header"></div>
+    <main>
+        <section class="max-w-3xl mx-auto px-4 py-8">
+            <h1 class="text-3xl font-bold mb-4 text-center">Frequently Asked <span class="text-gold">Questions</span></h1>
+            <p class="text-gray-600 dark:text-gray-400 text-center mb-8">Find answers to common questions about wholesale, shipping, and more.</p>
+            <div class="space-y-3">
+                <details class="product-card p-4"><summary class="font-semibold">Is there a minimum order quantity?</summary><p class="text-sm text-gray-500 mt-2">Yes — minimum order quantities vary by product and are shown on each product's page.</p></details>
+                <details class="product-card p-4"><summary class="font-semibold">What payment methods do you accept?</summary><p class="text-sm text-gray-500 mt-2">Bank transfer and cash on delivery. Bank details are shown at checkout.</p></details>
+                <details class="product-card p-4"><summary class="font-semibold">How long does delivery take?</summary><p class="text-sm text-gray-500 mt-2">Within Colombo, typically 2–3 business days. Island-wide delivery may take 4–7 business days.</p></details>
+                <details class="product-card p-4"><summary class="font-semibold">Can I track my order?</summary><p class="text-sm text-gray-500 mt-2">Yes — use the "Track" link in the menu and enter your Order ID.</p></details>
+                <details class="product-card p-4"><summary class="font-semibold">Do you offer tiered wholesale pricing?</summary><p class="text-sm text-gray-500 mt-2">Yes, on select products — check the product detail page for quantity discounts.</p></details>
+            </div>
+        </section>
+    </main>
+    <div id="layout-footer"></div>
+    <div id="layout-overlays"></div>
+
+    <script src="js/supabase-client.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

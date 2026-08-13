@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Products – Lanka Shoe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="products">
+    <div id="layout-header"></div>
+
+    <main>
+        <section class="max-w-7xl mx-auto px-4 py-8">
+            <h1 class="text-3xl font-bold mb-4">All <span class="text-gold">Products</span></h1>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Browse our wholesale footwear catalog. Minimum order quantities apply.</p>
+            <div class="flex flex-wrap gap-4 items-center mb-6 bg-white/60 dark:bg-white/5 backdrop-blur rounded-2xl p-4 border border-gray-100 dark:border-white/10">
+                <div class="flex gap-2 flex-wrap">
+                    <button class="filter-btn active px-4 py-2 rounded-full border-2 border-gold bg-gold text-white" data-filter="all">All</button>
+                    <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 hover:border-gold" data-filter="men">Men</button>
+                    <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 hover:border-gold" data-filter="women">Women</button>
+                    <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 hover:border-gold" data-filter="kids">Kids</button>
+                    <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 hover:border-gold" data-filter="sports">Sports</button>
+                    <button class="filter-btn px-4 py-2 rounded-full border-2 border-gray-300 hover:border-gold" data-filter="formal">Formal</button>
+                </div>
+                <div class="flex items-center gap-3 ml-auto flex-wrap">
+                    <select id="filterBrand" class="border rounded-lg px-3 py-1.5 text-sm" onchange="applyFilters()">
+                        <option value="">All Brands</option>
+                        <option value="Nike">Nike</option><option value="Adidas">Adidas</option><option value="Puma">Puma</option><option value="Lanka">Lanka</option>
+                    </select>
+                    <select id="filterMaterial" class="border rounded-lg px-3 py-1.5 text-sm" onchange="applyFilters()">
+                        <option value="">All Materials</option>
+                        <option value="Leather">Leather</option><option value="Canvas">Canvas</option><option value="Mesh">Mesh</option>
+                    </select>
+                    <div class="flex items-center gap-2 text-sm">
+                        <span class="text-gray-500">LKR</span>
+                        <input type="number" id="priceMin" placeholder="Min" class="w-16 border rounded px-2 py-1 text-sm" oninput="applyFilters()" />
+                        <span class="text-gray-400">–</span>
+                        <input type="number" id="priceMax" placeholder="Max" class="w-16 border rounded px-2 py-1 text-sm" oninput="applyFilters()" />
+                    </div>
+                    <select id="sortSelect" class="border rounded-lg px-3 py-1.5 text-sm" onchange="applyFilters()">
+                        <option value="default">Sort by</option>
+                        <option value="price-asc">Price: Low → High</option>
+                        <option value="price-desc">Price: High → Low</option>
+                        <option value="name-asc">Name: A → Z</option>
+                        <option value="name-desc">Name: Z → A</option>
+                    </select>
+                </div>
+            </div>
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </section>
+    </main>
+
+    <div id="layout-footer"></div>
+    <div id="layout-overlays"></div>
+
+    <script src="js/supabase-client.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/checkout.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('category');
+            if (cat) {
+                setTimeout(() => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    const btn = document.querySelector(`.filter-btn[data-filter="${cat}"]`);
+                    if (btn) btn.classList.add('active');
+                }, 0);
+            }
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    renderProducts();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

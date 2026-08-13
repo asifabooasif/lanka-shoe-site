@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog – Lanka Shoe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="blog">
+    <div id="layout-header"></div>
+    <main>
+        <section class="max-w-7xl mx-auto px-4 py-8">
+            <h1 class="text-3xl font-bold mb-4"><i class="fas fa-newspaper"></i> Blog</h1>
+            <p class="text-gray-600 dark:text-gray-400 mb-8">Latest news, shoe care tips, and industry insights.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="product-card p-5">
+                    <h2 class="font-bold text-lg">How to Care for Leather Footwear</h2>
+                    <p class="text-sm text-gray-500 mt-2">Simple habits — regular conditioning, proper drying, and rotating pairs — that extend the life of leather shoes significantly.</p>
+                </article>
+                <article class="product-card p-5">
+                    <h2 class="font-bold text-lg">Choosing the Right Wholesale Order Size</h2>
+                    <p class="text-sm text-gray-500 mt-2">A guide for retailers on balancing minimum order quantities against seasonal demand and storage costs.</p>
+                </article>
+                <article class="product-card p-5">
+                    <h2 class="font-bold text-lg">2026 Footwear Trends for Sri Lankan Retailers</h2>
+                    <p class="text-sm text-gray-500 mt-2">What's moving fastest this year across our Men's, Women's, Kids' and Sports ranges.</p>
+                </article>
+                <article class="product-card p-5">
+                    <h2 class="font-bold text-lg">Why We Ship in Bulk-Friendly Packaging</h2>
+                    <p class="text-sm text-gray-500 mt-2">How our packaging reduces damage rates for retailers ordering in volume.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+    <div id="layout-footer"></div>
+    <div id="layout-overlays"></div>
+
+    <script src="js/supabase-client.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

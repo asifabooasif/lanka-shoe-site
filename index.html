@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lanka Shoe – Premium Wholesale Footwear</title>
+    <meta name="description" content="Premium wholesale footwear since 1998." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="home">
+    <div id="layout-header"></div>
+
+    <main>
+        <section class="hero-gradient text-white py-16 md:py-24 px-4 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+                <div>
+                    <span class="inline-flex items-center bg-gold/10 text-gold px-4 py-1 rounded-full text-sm font-semibold mb-4 eyebrow-glow"><span class="live-dot"></span>#1 Wholesale Footwear</span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Premium Wholesale<br><span class="gradient-text">Footwear</span></h1>
+                    <p class="text-gray-300 text-lg mt-4 max-w-lg">Lanka Shoe (Pvt) Ltd – Sri Lanka's trusted wholesale supplier.<br><span class="text-gold font-semibold"><span class="live-dot"></span>1 Sold every 5 minutes</span> · Loved by 1,000+ retailers</p>
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <a href="products.html" class="bg-gold text-navy px-8 py-3 rounded-full font-semibold hover:bg-gold-dark hover:text-white transition">SHOP NOW</a>
+                        <a href="products.html" class="border border-gold text-gold px-8 py-3 rounded-full font-semibold hover:bg-gold hover:text-navy transition">View Catalog</a>
+                    </div>
+                    <div class="grid grid-cols-4 gap-4 mt-10 text-center">
+                        <div><div class="text-2xl font-bold text-gold">25+</div><div class="text-sm text-gray-400">Years</div></div>
+                        <div><div class="text-2xl font-bold text-gold">500+</div><div class="text-sm text-gray-400">Products</div></div>
+                        <div><div class="text-2xl font-bold text-gold">1K+</div><div class="text-sm text-gray-400">Retailers</div></div>
+                        <div><div class="text-2xl font-bold text-gold">4.9</div><div class="text-sm text-gray-400">Rating</div></div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gold/10 rounded-2xl p-6 text-center border border-gold/20">
+                        <div class="product-image-container rounded-lg"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&h=400&fit=crop&auto=format" alt="Premium Footwear" class="w-full h-64 object-cover rounded-lg" /></div>
+                        <p class="mt-4 text-gray-300">Premium quality footwear for every step</p>
+                        <div class="flex justify-center gap-1 mt-3"><i class="fas fa-star text-gold"></i><i class="fas fa-star text-gold"></i><i class="fas fa-star text-gold"></i><i class="fas fa-star text-gold"></i><i class="fas fa-star text-gold"></i><span class="text-sm text-gray-400 ml-2">(4.9/5)</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="bg-gold-light py-2 text-center text-sm">
+            <span class="sales-ticker"><i class="fas fa-shopping-bag"></i> Wholesale orders welcome — minimum quantities apply per product.</span>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-12" id="recentlyViewedSection">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold"><i class="fas fa-clock text-gold"></i> Recently Viewed</h2>
+                <button onclick="clearRecentlyViewed()" class="text-sm text-gray-400 hover:text-gold">Clear</button>
+            </div>
+            <div id="recentlyViewedContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <h2 class="text-3xl font-bold text-center mb-4">Top <span class="text-gold">Collections</span></h2>
+            <p class="text-center text-gray-500 mb-12">Find the perfect footwear for every need</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <a href="products.html?category=men" class="category-card block">
+                    <div class="product-image-container rounded-lg mb-3"><img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=300&h=200&fit=crop&auto=format" alt="Men" class="w-full h-32 object-cover" /></div>
+                    <i class="fas fa-male text-2xl text-gold"></i><h4 class="font-semibold mt-2">Men</h4>
+                </a>
+                <a href="products.html?category=women" class="category-card block">
+                    <div class="product-image-container rounded-lg mb-3"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=300&h=200&fit=crop&auto=format" alt="Women" class="w-full h-32 object-cover" /></div>
+                    <i class="fas fa-female text-2xl text-gold"></i><h4 class="font-semibold mt-2">Women</h4>
+                </a>
+                <a href="products.html?category=kids" class="category-card block">
+                    <div class="product-image-container rounded-lg mb-3"><img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300&h=200&fit=crop&auto=format" alt="Kids" class="w-full h-32 object-cover" /></div>
+                    <i class="fas fa-child text-2xl text-gold"></i><h4 class="font-semibold mt-2">Kids</h4>
+                </a>
+                <a href="products.html?category=sports" class="category-card block">
+                    <div class="product-image-container rounded-lg mb-3"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=200&fit=crop&auto=format" alt="Sports" class="w-full h-32 object-cover" /></div>
+                    <i class="fas fa-running text-2xl text-gold"></i><h4 class="font-semibold mt-2">Sports</h4>
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <h2 class="text-3xl font-bold text-center mb-12">What Our <span class="text-gold">Retailers Say</span></h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="testimonial-card"><div class="flex text-gold mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="text-gray-700 dark:text-gray-300">"I've been a customer for over 10 years. Consistent quality and great pricing – highly recommended."</p><div class="mt-4 font-semibold">- Nimal Fernando, <span class="text-sm font-normal text-gray-500">Galle</span></div></div>
+                <div class="testimonial-card"><div class="flex text-gold mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="text-gray-700 dark:text-gray-300">"Fast dispatch and the wholesale pricing tiers make it easy to plan stock for my shop."</p><div class="mt-4 font-semibold">- Priya Jayasuriya, <span class="text-sm font-normal text-gray-500">Kandy</span></div></div>
+                <div class="testimonial-card"><div class="flex text-gold mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="text-gray-700 dark:text-gray-300">"Reliable supplier for our whole retail chain. Order tracking makes life a lot easier."</p><div class="mt-4 font-semibold">- Ruwan Perera, <span class="text-sm font-normal text-gray-500">Negombo</span></div></div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <div class="bg-navy text-white rounded-2xl p-8 md:p-12 text-center">
+                <h2 class="text-3xl font-bold mb-2">Stay <span class="text-gold">Updated</span></h2>
+                <p class="text-gray-300 mb-6">Subscribe to get exclusive offers straight to your inbox.</p>
+                <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault(); showToast('Subscribed!');">
+                    <input type="email" placeholder="Your email address" class="flex-1 px-4 py-3 rounded-full border border-gray-600 bg-navy text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold" required />
+                    <button type="submit" class="bg-gold text-navy px-8 py-3 rounded-full font-semibold hover:bg-gold-dark hover:text-white transition">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="layout-footer"></div>
+    <div id="layout-overlays"></div>
+
+    <script src="js/supabase-client.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>
